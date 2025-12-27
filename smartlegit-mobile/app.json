@@ -1,1 +1,16 @@
-{ "expo": { "name": "SmartLegit", "slug": "smartlegit", "version": "1.0.0", "sdkVersion": "51.0.0" } }
+{
+  "expo": {
+    "name": "SmartLegit",
+    "slug": "smartlegit",
+    "version": "1.0.0",
+    "sdkVersion": "51.0.0",
+    "extra": {
+      "eas": {
+        "projectId": "21fc8b8f-8fd8-4145-86ad-ef64ee937d68"
+      }
+    },
+    "android": {
+      "package": "yescom.osazelightworld.smartlegit"
+    }
+  }
+}

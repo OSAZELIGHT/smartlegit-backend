@@ -1,12 +1,29 @@
-import { api } from './client';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+﻿import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Alert } from "react-native";
 
-export const login = async (email, password) => {
-  const res = await api.post('/api/auth/login', { email, password });
-  await AsyncStorage.setItem('token', res.data.token);
-  return res.data;
-};
+const api = axios.create({
+  baseURL: "http://10.102.24.32:5000",
+  timeout: 20000,
+});
 
-export const register = async (email, password, role) => {
-  return await api.post('/api/auth/register', { email, password, role });
-};
+api.interceptors.request.use(async (config) => {
+  const token = await AsyncStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (error.response?.status === 401) {
+      await AsyncStorage.removeItem("token");
+      Alert.alert("Session expired", "Please log in again");
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default api;

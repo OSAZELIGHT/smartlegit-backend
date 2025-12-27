@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "SmartLegit",
+    "slug": "smartlegit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.smartlegit.app",
+      "versionCode": 1
+    },
+    "extra": {
+      "eas": {
+        "projectId": "21fc8b8f-8fd8-4145-86ad-ef64ee937d68"
+      }
+    }
+  }
+}
